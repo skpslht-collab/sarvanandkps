@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | School Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background: #050505;">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 3rem;">
+                <i data-lucide="shield-check" style="color: var(--secondary);"></i> ADMIN
+            </div>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                <li><a href="#" onclick="showSection('announcements')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Announcements</a></li>
+                <li><a href="#" onclick="showSection('gallery')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Gallery</a></li>
+                <li><a href="#" onclick="showSection('enquiries')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Enquiries</a></li>
+                <li><a href="#" onclick="showSection('vacancies')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Vacancies</a></li>
+                <li><a href="#" onclick="showSection('candidates')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Candidates</a></li>
+                <li><a href="#" onclick="showSection('faculty')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">Faculty</a></li>
+
+
+                <li><a href="#" onclick="showSection('info')" class="btn-premium" style="width:100%; text-align: left; background: transparent; border: 1px solid var(--glass-border);">School Info</a></li>
+                <li style="margin-top: 5rem;"><a href="index.html" class="btn-premium" style="width:100%; background: var(--accent);">Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main style="padding: 3rem; overflow-y: auto;">
+            <div id="section-title" style="margin-bottom: 3rem;">
+                <h1 class="text-gradient">Dashboard Overview</h1>
+                <p style="color: var(--text-muted);">Manage your school website content in real-time.</p>
+            </div>
+
+            <div id="admin-content">
+                <!-- Dynamic Content Loads Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Edit Modal -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 id="edit-modal-title" class="text-gradient">Edit Item</h2>
+                <i data-lucide="x" style="cursor: pointer;" onclick="closeEditModal()"></i>
+            </div>
+            <div id="edit-modal-body">
+                <!-- Form injected here -->
+            </div>
+        </div>
+    </div>
+
+
+    <script src="app-data.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        // Auth Check
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        lucide.createIcons();
+        showSection('announcements');
+    </script>
+</body>
+</html>
+
+

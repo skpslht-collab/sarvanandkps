@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARVANAND KASHI PUBLIC SCHOOL | Modern Excellence in Education</title>
+    <meta name="description"
+        content="SARVANAND KASHI PUBLIC SCHOOL - Empowering the next generation through modern excellence and traditional values.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-premium"
+                        style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">Admin</a></li>
+            </ul>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-premium">Admin Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1 data-reveal class="text-gradient">Shaping the Leaders <br> of Tomorrow</h1>
+            <p data-reveal>Experience a world-class education with premium facilities, innovative curriculum, and a
+                legacy of excellence.</p>
+            <div class="hero-btns" data-reveal>
+                <a href="admissions.html" class="btn-premium">Enroll Now</a>
+                <a href="about.html" class="btn-premium"
+                    style="background: transparent; border: 1px solid var(--glass-border); margin-left:1rem;">Learn
+                    More</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Highlights / Stats -->
+    <section class="highlights container" style="padding: 5rem 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="glass-card text-center" style="text-align: center;" data-reveal>
+                <i data-lucide="users"
+                    style="width: 48px; height: 48px; margin-bottom: 1rem; color: var(--secondary);"></i>
+                <h2 style="font-size: 2.5rem;">2500+</h2>
+                <p style="color: var(--text-muted);">Active Students</p>
+            </div>
+            <div class="glass-card text-center" style="text-align: center;" data-reveal>
+                <i data-lucide="award"
+                    style="width: 48px; height: 48px; margin-bottom: 1rem; color: var(--secondary);"></i>
+                <h2 style="font-size: 2.5rem;">150+</h2>
+                <p style="color: var(--text-muted);">Awards Won</p>
+            </div>
+            <div class="glass-card text-center" style="text-align: center;" data-reveal>
+                <i data-lucide="microscope"
+                    style="width: 48px; height: 48px; margin-bottom: 1rem; color: var(--secondary);"></i>
+                <h2 style="font-size: 2.5rem;">40+</h2>
+                <p style="color: var(--text-muted);">Modern Labs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements -->
+    <section class="announcements container" style="padding: 5rem 2rem;">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem;" data-reveal>Latest Announcements</h2>
+            <a href="events.html" style="color: var(--secondary); text-decoration: none;">View All News &rarr;</a>
+        </div>
+        <div id="announcements-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Teacher Vacancies Section -->
+    <section class="vacancies container" style="padding: 5rem 2rem;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 3rem;" data-reveal>Teacher Vacancies</h2>
+
+        <div class="filter-bar" data-reveal>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="filter-btn active" onclick="filterVacancies('All')">All Positions</button>
+                <button class="filter-btn" onclick="filterVacancies('PRT')">PRT</button>
+                <button class="filter-btn" onclick="filterVacancies('TGT')">TGT</button>
+                <button class="filter-btn" onclick="filterVacancies('PGT')">PGT</button>
+            </div>
+            <input type="text" id="vacancy-search" class="search-input" placeholder="Search by subject..."
+                onkeyup="searchVacancies()">
+            <div id="vacancy-count" style="color: var(--secondary); font-weight: 600;">3 Vacancies Found</div>
+        </div>
+
+        <div id="vacancy-grid" class="vacancy-grid">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Application Modal -->
+    <div id="apply-modal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 id="modal-job-title" class="text-gradient">Apply for Position</h2>
+                <i data-lucide="x" style="cursor: pointer;" onclick="closeApplyModal()"></i>
+            </div>
+            <form id="application-form">
+                <input type="hidden" id="apply-job-id">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="cand-name" required>
+                    </div>
+                    <div>
+                        <label>Email Address</label>
+                        <input type="email" id="cand-email" required>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" id="cand-phone" required>
+                    </div>
+                    <div>
+                        <label>Qualification</label>
+                        <input type="text" id="cand-qual" required>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="cand-exp" required>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <label>Resume / CV (Filename)</label>
+                    <input type="text" id="cand-resume" placeholder="e.g. John_Doe_CV.pdf" required>
+                </div>
+                <button type="submit" class="btn-premium" style="width: 100%; margin-top: 2rem;">Submit
+                    Application</button>
+            </form>
+            <div id="apply-success"
+                style="display: none; text-align: center; color: var(--secondary); margin-top: 1.5rem;">
+                <i data-lucide="check-circle" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
+                <h3>Application Submitted Successfully!</h3>
+                <p>We will review your profile and get back to you soon.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem;">
+            <div>
+                <a href="#" class="logo" style="margin-bottom: 1.5rem;">
+                    <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                    SARVANAND KASHI PUBLIC SCHOOL
+                </a>
+                <p style="color: var(--text-muted);">SARVANAND excellence in every student. Join us in our journey of
+                    academic innovation and personal growth.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="list-style: none; margin-top: 1.5rem;">
+                    <li><a href="admissions.html"
+                            style="color: var(--text-muted); text-decoration: none;">Admissions</a></li>
+                    <li><a href="academics.html" style="color: var(--text-muted); text-decoration: none;">Curriculum</a>
+                    </li>
+                    <li><a href="gallery.html" style="color: var(--text-muted); text-decoration: none;">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Connect With Us</h4>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
+

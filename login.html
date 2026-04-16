@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | SARVANAND KASHI PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a237e33 0%, var(--bg-dark) 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-card" style="width: 100%; max-width: 400px; text-align: center;">
+            <i data-lucide="lock" style="width: 48px; height: 48px; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+            <h2 style="margin-bottom: 2rem;">Admin Portal</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username" required style="margin-bottom: 1rem;">
+                <input type="password" id="password" placeholder="Password" required style="margin-bottom: 2rem;">
+                <button type="submit" class="btn-premium" style="width: 100%;">Access Dashboard</button>
+            </form>
+            <p id="error-msg" style="color: var(--accent); margin-top: 1rem; display: none;">Invalid credentials. Please try again.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            if (u === 'admin' && p === 'admin123') {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        });
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+

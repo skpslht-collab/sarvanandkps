@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | SARVANAND KASHI PUBLIC SCHOOL </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-premium">Admin Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 data-reveal class="text-gradient" style="font-size: 3.5rem; text-align: center; margin-bottom: 3rem;">Visual
+            Journey</h1>
+
+        <div class="gallery-filters" data-reveal>
+            <button class="filter-btn active" onclick="filterGallery('All')">All</button>
+            <button class="filter-btn" onclick="filterGallery('Infrastructure')">Infrastructure</button>
+            <button class="filter-btn" onclick="filterGallery('Academics')">Academics</button>
+            <button class="filter-btn" onclick="filterGallery('Events')">Events</button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Zoomed image" class="lightbox-img">
+    </div>
+
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2026 SARVANAND KASHI PUBLIC SCHOOL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery('All');
+            lucide.createIcons();
+        });
+
+        function renderGallery(filter) {
+            const container = document.getElementById('gallery-grid');
+            const items = SchoolData.getGallery();
+            const filtered = filter === 'All' ? items : items.filter(i => i.category === filter);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="gallery-item" onclick="openLightbox('${item.url}')" data-reveal>
+                    <img src="${item.url}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.category}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Re-trigger reveal animations for new items
+            const newReveals = container.querySelectorAll('[data-reveal]');
+            newReveals.forEach(el => el.classList.add('revealed'));
+        }
+
+        function filterGallery(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText === category);
+            });
+            renderGallery(category);
+        }
+
+        function openLightbox(url) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = url;
+            lb.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
+

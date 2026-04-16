@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Gallery | SARVANAND KASHI PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <div style="display: flex; gap: 2rem;">
+                <a href="index.html" style="text-decoration: none; color: var(--text-muted);">Home</a>
+                <a href="gallery.html" style="text-decoration: none; color: var(--text-muted);">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 data-reveal class="text-gradient" style="font-size: 3.5rem; text-align: center; margin-bottom: 3rem;">Campus
+            Highlights</h1>
+
+        <div id="video-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem;">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2026 SARVANAND KASHI PUBLIC SCHOOL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('video-grid');
+            const videos = SchoolData.getVideos();
+
+            container.innerHTML = videos.map(v => `
+                <div class="glass-card" data-reveal style="padding: 0; overflow: hidden;">
+                    <iframe width="100%" height="250" 
+                        src="https://www.youtube.com/embed/${v.videoId}" 
+                        title="${v.title}" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen></iframe>
+                    <div style="padding: 1.5rem;">
+                        <h3>${v.title}</h3>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+            document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+        });
+    </script>
+</body>
+
+</html>
+

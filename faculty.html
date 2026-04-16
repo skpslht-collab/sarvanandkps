@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty | SARVANAND KASHI PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <div style="display: flex; gap: 2rem;">
+                <a href="index.html" style="text-decoration: none; color: var(--text-muted);">Home</a>
+                <a href="gallery.html" style="text-decoration: none; color: var(--text-muted);">Gallery</a>
+                <a href="admissions.html" style="text-decoration: none; color: var(--text-muted);">Admissions</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 data-reveal class="text-gradient" style="font-size: 3.5rem; text-align: center; margin-bottom: 3rem;">Our
+            Expert Educators</h1>
+
+        <div id="faculty-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2026 SARVANAND KASHI PUBLIC SCHOOL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('faculty-grid');
+            const faculty = SchoolData.getFaculty();
+
+            container.innerHTML = faculty.map(f => `
+                <div class="glass-card" data-reveal style="text-align: center;">
+                    <img src="${f.image}" alt="${f.name}" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--secondary); margin-bottom: 1.5rem;">
+                    <h3>${f.name}</h3>
+                    <p style="color: var(--secondary); font-weight: 600; margin-bottom: 1rem;">${f.subject}</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Expert in pedagogic innovation with over 10 years of experience.</p>
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
+                        <a href="mailto:${f.contact}"><i data-lucide="mail" style="width: 20px;"></i></a>
+                        <a href="#"><i data-lucide="linkedin" style="width: 20px;"></i></a>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+            // Trigger reveals
+            document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+        });
+    </script>
+</body>
+
+</html>
+

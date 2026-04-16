@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | SARVANAND KASHI PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="scrolled"> <!-- Scrolled by default for content pages -->
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-premium">Admin Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 data-reveal class="text-gradient" style="font-size: 3.5rem; margin-bottom: 2rem;">Our Legacy & Vision</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 6rem;">
+            <div data-reveal>
+                <div class="glass-card">
+                    <h2 style="color: var(--secondary); margin-bottom: 1rem;">Who We Are</h2>
+                    <p>SARVANAND KASHI PUBLIC SCHOOL, we foster an environment of intellectual curiosity and creative
+                        thinking. Our campus is a melting pot of cultures and ideas, dedicated to producing future
+                        leaders who are not only academically proficient but also ethically grounded.</p>
+                </div>
+            </div>
+            <div data-reveal style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1523050353055-f112347c6a5d?w=800" alt="School building"
+                    style="width: 100%; border-radius: 20px; box-shadow: var(--shadow-3d);">
+            </div>
+        </div>
+
+        <section style="margin-bottom: 6rem;">
+            <h2 data-reveal style="text-align: center; margin-bottom: 3rem;">Vision & Mission</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+                <div class="glass-card" data-reveal>
+                    <i data-lucide="eye"
+                        style="color: var(--secondary); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be a global leader in transformative education, empowering students to reach their full
+                        potential and contribute meaningfully to society.</p>
+                </div>
+                <div class="glass-card" data-reveal style="transition-delay: 0.1s;">
+                    <i data-lucide="target"
+                        style="color: var(--secondary); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide a rigorous academic environment that encourages critical thinking, innovation, and
+                        global awareness through holistic development.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-bottom: 6rem;">
+            <h2 data-reveal style="text-align: center; margin-bottom: 4rem;">Historical Timeline</h2>
+            <div
+                style="position: relative; border-left: 2px solid var(--glass-border); margin-left: 2rem; padding: 2rem;">
+                <div style="margin-bottom: 3rem; position: relative;" data-reveal>
+                    <div
+                        style="position: absolute; left: -2.8rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--secondary); border-radius: 50%;">
+                    </div>
+                    <h4 style="color: var(--secondary);">1995</h4>
+                    <p>The journey began with just 50 students and a vision for holistic education.</p>
+                </div>
+                <div style="margin-bottom: 3rem; position: relative;" data-reveal>
+                    <div
+                        style="position: absolute; left: -2.8rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--secondary); border-radius: 50%;">
+                    </div>
+                    <h4 style="color: var(--secondary);">2008</h4>
+                    <p>Expansion of the main campus and introduction of international curriculum streams.</p>
+                </div>
+                <div style="position: relative;" data-reveal>
+                    <div
+                        style="position: absolute; left: -2.8rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--secondary); border-radius: 50%;">
+                    </div>
+                    <h4 style="color: var(--secondary);">2024</h4>
+                    <p>Technological revolution: AI integration and state-of-the-art research wing inaugurated.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2026 SARVANAND KASHI PUBLIC SCHOOL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
+

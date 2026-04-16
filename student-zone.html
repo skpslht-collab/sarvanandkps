@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Zone | SARVANAND KASHI PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="graduation-cap" style="color: var(--secondary);"></i>
+                <div class="logo-text">
+                    <span class="main-name">SARVANAND KASHI</span>
+                    <span class="sub-name">PUBLIC SCHOOL</span>
+                </div>
+            </a>
+            <div style="display: flex; gap: 2rem;">
+                <a href="index.html" style="text-decoration: none; color: var(--text-muted);">Home</a>
+                <a href="academics.html" style="text-decoration: none; color: var(--text-muted);">Academics</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 150px;">
+        <h1 data-reveal class="text-gradient" style="font-size: 3.5rem; text-align: center; margin-bottom: 3rem;">
+            Student Hub</h1>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+            <!-- Left: Notices & Study Material -->
+            <div>
+                <h2 data-reveal style="margin-bottom: 2rem;">Latest Notices</h2>
+                <div class="glass-card" data-reveal style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <span
+                                style="background: var(--accent); color: white; padding: 2px 10px; border-radius: 5px; font-size: 0.7rem; text-transform: uppercase;">Urgent</span>
+                            <h3 style="margin-top: 5px;">Winter Vacation Schedule</h3>
+                            <p style="color: var(--text-muted);">School will remain closed from Dec 24th to Jan 5th.</p>
+                        </div>
+                        <i data-lucide="bell" style="color: var(--secondary);"></i>
+                    </div>
+                </div>
+
+                <h2 data-reveal style="margin: 3rem 0 2rem;">Study Materials</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="glass-card" data-reveal>
+                        <i data-lucide="file-text" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h3>Grade 10 Physics</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Notes on Quantum
+                            Mechanics Basics.</p>
+                        <button class="btn-premium" style="font-size: 0.7rem; padding: 0.5rem 1rem;">Download
+                            PDF</button>
+                    </div>
+                    <div class="glass-card" data-reveal style="transition-delay: 0.1s;">
+                        <i data-lucide="file-text" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h3>Math Worksheet</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Algebraic
+                            Equations Practice Set.</p>
+                        <button class="btn-premium" style="font-size: 0.7rem; padding: 0.5rem 1rem;">Download
+                            PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Homework & Upcoming -->
+            <div>
+                <h2 data-reveal style="margin-bottom: 2rem;">Homework Tracking</h2>
+                <div class="glass-card" data-reveal style="background: rgba(255, 215, 0, 0.05);">
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Daily Assignments</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="border-bottom: 1px solid var(--glass-border); padding: 10px 0;">
+                            <strong>English:</strong> Write a 500-word essay on Technology.
+                            <br><small style="color: var(--text-muted);">Due: Tomorrow</small>
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <strong>Chemistry:</strong> Complete Lab Report #4.
+                            <br><small style="color: var(--text-muted);">Due: Friday</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="padding: 5rem 0; border-top: 1px solid var(--glass-border); margin-top: 5rem;">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2026 SARVANAND KASHI PUBLIC SCHOOL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
+
